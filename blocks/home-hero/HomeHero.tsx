@@ -6,7 +6,7 @@ import { need, SmartLink, BoldB, type BlockProps } from '../_shared/ui';
 import { Arrow } from '@/components/Icons';
 import HeroTraces from './HeroTraces';
 import { introActive, INTRO_DONE } from '@/components/IntroSplash';
-import { gsap, useGSAP, SplitText, MOTION_OK, MOTION_REDUCED } from '@/lib/gsap';
+import { gsap, useGSAP, SplitText, MOTION_OK, MOTION_REDUCED, NO_HOVER, activateOnScroll } from '@/lib/gsap';
 
 type Platform = 'CPU' | 'GPU' | 'FPGA';
 
@@ -106,6 +106,9 @@ export default function HomeHero({ id, props, globals }: BlockProps<typeof block
   useGSAP(() => {
     const el = root.current!;
     const mm = gsap.matchMedia();
+
+    // on touch screens the three paths take their hover look as they pass the middle of the screen
+    mm.add(NO_HOVER, () => activateOnScroll(Array.from(el.querySelectorAll('.path'))));
 
     mm.add(MOTION_REDUCED, () => {
       el.querySelectorAll('.node').forEach(n => n.classList.add('is-mapped'));

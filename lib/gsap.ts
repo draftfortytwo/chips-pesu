@@ -15,6 +15,19 @@ export { gsap, ScrollTrigger, SplitText, DrawSVGPlugin, MotionPathPlugin, useGSA
 
 export const MOTION_OK = '(prefers-reduced-motion: no-preference)';
 export const MOTION_REDUCED = '(prefers-reduced-motion: reduce)';
+/** Phones, tablets and narrow windows: no hover, so scrolling brings items into their hover look instead. */
+export const NO_HOVER = '(hover: none), (max-width: 760px)';
+
+/**
+ * While an item's middle crosses the middle band of the screen, it gets `is-active`, which
+ * styles it like a hover. One item at a time as the page scrolls.
+ */
+export function activateOnScroll(items: Element[]) {
+  const triggers = items.map(item => ScrollTrigger.create({
+    trigger: item, start: 'center 62%', end: 'center 38%', toggleClass: 'is-active',
+  }));
+  return () => triggers.forEach(t => t.kill());
+}
 
 /**
  * Fade-and-rise for [data-reveal] elements, and staggered children for

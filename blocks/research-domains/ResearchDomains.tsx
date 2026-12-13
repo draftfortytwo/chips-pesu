@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 import type block from './schema';
 import type { BlockProps } from '../_shared/ui';
-import { gsap, useGSAP, MOTION_OK } from '@/lib/gsap';
+import { gsap, useGSAP, MOTION_OK, NO_HOVER, activateOnScroll } from '@/lib/gsap';
 
 type Icon = 'fabric' | 'riscv' | 'power' | 'memory' | 'automation' | 'signal';
 
@@ -45,7 +45,10 @@ export default function ResearchDomains({ id, props }: BlockProps<typeof block>)
 
   useGSAP(() => {
     const el = root.current!;
-    gsap.matchMedia().add(MOTION_OK, () => {
+    const mm = gsap.matchMedia();
+    // on touch screens each card takes its hover look as it passes the middle of the screen
+    mm.add(NO_HOVER, () => activateOnScroll(Array.from(el.querySelectorAll('.rd-card'))));
+    mm.add(MOTION_OK, () => {
       gsap.from(el.querySelectorAll('.rd-head > *'), { y: 24, autoAlpha: 0, duration: .9, ease: 'power3.out', stagger: .1, clearProps: 'transform,opacity,visibility',
         scrollTrigger: { trigger: el, start: 'top 78%', once: true } });
       const cards = Array.from(el.querySelectorAll('.rd-card'));
