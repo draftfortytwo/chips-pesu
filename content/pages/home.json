@@ -90,6 +90,67 @@
           "height": 941
         }
       }
+    },
+    {
+      "id": "research",
+      "type": "research-domains",
+      "props": {
+        "heading": "Research",
+        "subheading": "Six areas, one question: which silicon should do which work?",
+        "domains": [
+          {
+            "icon": "fabric",
+            "title": "FPGA acceleration",
+            "text": "Turning FPGAs into fast, flexible accelerators for workloads like neural networks.",
+            "projects": [
+              "Domain-specific many-core",
+              "TileNET"
+            ]
+          },
+          {
+            "icon": "riscv",
+            "title": "RISC-V processors",
+            "text": "Profiling, extending and hardening open RISC-V cores.",
+            "projects": [
+              "PSIMD extension",
+              "Physical hardening"
+            ]
+          },
+          {
+            "icon": "power",
+            "title": "Ultra-low-power circuits",
+            "text": "Running digital logic below threshold voltage to save energy.",
+            "projects": [
+              "Sub-threshold standard cells"
+            ]
+          },
+          {
+            "icon": "memory",
+            "title": "In-memory computing",
+            "text": "Computing inside memory instead of shuttling data to the CPU.",
+            "projects": [
+              "Hybrid Memory Cube"
+            ]
+          },
+          {
+            "icon": "automation",
+            "title": "Design automation",
+            "text": "Tools that map applications to the right architecture automatically.",
+            "projects": [
+              "RISC-V Application Profiler",
+              "Instruction profiler"
+            ]
+          },
+          {
+            "icon": "signal",
+            "title": "High-throughput decoding",
+            "text": "Error-correcting decoders fast enough for modern communications.",
+            "projects": [
+              "Non-binary LDPC decoders"
+            ]
+          }
+        ]
+      }
     }
   ]
 }

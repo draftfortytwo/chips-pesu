@@ -15,7 +15,7 @@ export default function HomeOnly() {
     if (!site.homeOnly && !off.size) return;
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
-      if (!a) return;
+      if (!a || a.closest('.nav')) return;   // the header menu handles its own links (the pill still moves)
       const url = new URL(a.href, location.href);
       const path = url.pathname.replace(/\/$/, '') || '/';
       if (url.origin === location.origin && ((site.homeOnly && path !== '/') || off.has(path))) {

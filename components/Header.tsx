@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { nav, logo, centre } from '@/content/site';
+import { nav, logo, centre, site } from '@/content/site';
 import { Arrow } from './Icons';
 import { gsap } from '@/lib/gsap';
 
@@ -92,7 +92,11 @@ export default function Header() {
               <Link key={n.href} href={n.href} data-href={n.href}
                 className={target === n.href ? 'is-pilled' : undefined}
                 aria-current={isCurrent(n.href) ? 'page' : undefined}
-                onClick={() => setClicked(n.href)}>
+                onClick={e => {
+                  setClicked(n.href);
+                  // pages not switched on yet: the pill moves, the page stays
+                  if (site.homeOnly || site.disabledPages.includes(n.href.replace(/^\//, ''))) e.preventDefault();
+                }}>
                 {n.label}
               </Link>
             ))}

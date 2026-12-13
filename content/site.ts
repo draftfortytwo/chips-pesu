@@ -32,9 +32,10 @@ export const comingSoon: Record<string, { title: string; intro: string }> = {
 /**
  * Site-wide switches.
  * homeOnly: every link to another page does nothing (for home-page-only demos).
- * disabledPages: links to these pages do nothing, though they look normal.
+ * disabledPages: links to these pages do nothing, though they look normal; in the header menu the pill
+ *   still slides to the clicked item. Remove a slug to switch its links back on.
  */
-export const site = { homeOnly: process.env.NEXT_PUBLIC_HOME_ONLY === '1', disabledPages: [] as string[] };
+export const site = { homeOnly: process.env.NEXT_PUBLIC_HOME_ONLY === '1', disabledPages: ['about', 'research', 'courses', 'publications', 'news', 'outreach', 'contact'] as string[] };
 
 /**
  * The opening screen on the home page: how long it plays, in seconds (the last

@@ -6,6 +6,7 @@
 import { defineGlobal, defineSite, f, type GlobalsOf } from '@draft42/convergence-kit';
 import homeHero from './blocks/home-hero/schema';
 import campus from './blocks/campus/schema';
+import researchDomains from './blocks/research-domains/schema';
 
 const centre = defineGlobal({
   label: 'Centre details',
@@ -38,7 +39,7 @@ const globals = { centre, contact, menu };
 
 const site = defineSite({
   name: 'chips-pesu',
-  blocks: [homeHero, campus],
+  blocks: [homeHero, campus, researchDomains],
   globals,
   uploadsDir: 'public/img/uploads',
   fixedPages: ['home'],
