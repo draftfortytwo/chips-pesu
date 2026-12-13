@@ -1,0 +1,884 @@
+{
+  "convergence": 1,
+  "site": "chips-pesu",
+  "contentDir": "content",
+  "pagesDir": "content/pages",
+  "globalsDir": "content/globals",
+  "uploadsDir": "public/img/uploads",
+  "preview": {
+    "path": "/preview/{page}/{block}"
+  },
+  "fixedPages": [
+    "home"
+  ],
+  "reservedSlugs": [],
+  "homePage": "home",
+  "blocks": {
+    "home-hero": {
+      "label": "Home hero",
+      "description": "The opening of the home page: the centre’s name, the big statement, two buttons, the CPU/GPU/FPGA chip illustration, and three paths for students, industry and funders. The name comes from Centre details.",
+      "uses": [
+        "centre"
+      ],
+      "reusable": false,
+      "props": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "statement": {
+            "type": "string",
+            "minLength": 1,
+            "x-kind": "richText",
+            "format": "markdown-inline",
+            "title": "Statement",
+            "description": "The big heading. Wrap the key words in **bold** to colour them."
+          },
+          "intro": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 260,
+            "x-kind": "longText",
+            "title": "Intro"
+          },
+          "primary": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40,
+                "x-kind": "text",
+                "title": "Text"
+              },
+              "href": {
+                "type": "string",
+                "pattern": "^(https?:\\/\\/|\\/|#|mailto:|tel:)",
+                "x-kind": "url",
+                "title": "Link",
+                "description": "A page like /submission, a section like /#dates-title, or a full web address"
+              }
+            },
+            "required": [
+              "label",
+              "href"
+            ],
+            "x-kind": "group",
+            "title": "Main button"
+          },
+          "secondary": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40,
+                "x-kind": "text",
+                "title": "Text"
+              },
+              "href": {
+                "type": "string",
+                "pattern": "^(https?:\\/\\/|\\/|#|mailto:|tel:)",
+                "x-kind": "url",
+                "title": "Link",
+                "description": "A page like /submission, a section like /#dates-title, or a full web address"
+              }
+            },
+            "required": [
+              "label",
+              "href"
+            ],
+            "x-kind": "group",
+            "title": "Second button"
+          },
+          "showcase": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 50,
+                "x-kind": "text",
+                "title": "Heading on the chip"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60,
+                "x-kind": "text",
+                "title": "Description under the heading"
+              },
+              "appLabel": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20,
+                "x-kind": "text",
+                "title": "Label beside the task graph"
+              },
+              "mapLabel": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 36,
+                "x-kind": "text",
+                "title": "Label where the work splits"
+              },
+              "platforms": {
+                "minItems": 3,
+                "maxItems": 3,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "enum": [
+                        "CPU",
+                        "GPU",
+                        "FPGA"
+                      ],
+                      "x-kind": "select",
+                      "title": "Platform"
+                    },
+                    "bestAt": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 36,
+                      "x-kind": "text",
+                      "title": "Best at",
+                      "description": "Shown in place of the description while someone points at this block"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "bestAt"
+                  ],
+                  "x-kind": "group"
+                },
+                "x-kind": "list",
+                "x-item-label": "name",
+                "title": "Platforms"
+              }
+            },
+            "required": [
+              "title",
+              "tag",
+              "appLabel",
+              "mapLabel",
+              "platforms"
+            ],
+            "x-kind": "group",
+            "title": "Chip illustration"
+          },
+          "paths": {
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 30,
+                  "x-kind": "text",
+                  "title": "Title"
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 110,
+                  "x-kind": "text",
+                  "title": "Text"
+                },
+                "href": {
+                  "type": "string",
+                  "pattern": "^(https?:\\/\\/|\\/|#|mailto:|tel:)",
+                  "x-kind": "url",
+                  "title": "Link"
+                }
+              },
+              "required": [
+                "title",
+                "text",
+                "href"
+              ],
+              "x-kind": "group"
+            },
+            "x-kind": "list",
+            "x-item-label": "title",
+            "title": "Paths"
+          }
+        },
+        "required": [
+          "statement",
+          "intro",
+          "primary",
+          "secondary",
+          "showcase",
+          "paths"
+        ],
+        "x-kind": "group"
+      }
+    },
+    "campus": {
+      "label": "Campus",
+      "description": "The campus the centre sits in: a short write-up and key facts on the left, the campus illustration on the right.",
+      "uses": [],
+      "reusable": true,
+      "props": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "eyebrow": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "x-kind": "text",
+            "title": "Label",
+            "description": "Small line above the heading"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70,
+            "x-kind": "text",
+            "title": "Heading"
+          },
+          "paragraphs": {
+            "minItems": 1,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 360,
+              "x-kind": "longText"
+            },
+            "x-kind": "list",
+            "title": "Paragraphs"
+          },
+          "facts": {
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12,
+                  "x-kind": "text",
+                  "title": "Figure",
+                  "description": "e.g. 2005, or 50 acres"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 30,
+                  "x-kind": "text",
+                  "title": "What it is"
+                }
+              },
+              "required": [
+                "value",
+                "label"
+              ],
+              "x-kind": "group"
+            },
+            "x-kind": "list",
+            "x-item-label": "label",
+            "title": "Key facts"
+          },
+          "link": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40,
+                "x-kind": "text",
+                "title": "Text"
+              },
+              "href": {
+                "type": "string",
+                "pattern": "^(https?:\\/\\/|\\/|#|mailto:|tel:)",
+                "x-kind": "url",
+                "title": "Link",
+                "description": "A page like /submission, a section like /#dates-title, or a full web address"
+              }
+            },
+            "required": [
+              "label",
+              "href"
+            ],
+            "x-kind": "group",
+            "title": "Link"
+          },
+          "image": {
+            "type": "object",
+            "properties": {
+              "src": {
+                "type": "string",
+                "minLength": 1
+              },
+              "alt": {
+                "type": "string"
+              },
+              "width": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "height": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "src",
+              "alt"
+            ],
+            "x-kind": "image",
+            "x-max-width": 1800,
+            "title": "Illustration",
+            "description": "Wide, with empty space on the left for the text"
+          }
+        },
+        "required": [
+          "eyebrow",
+          "title",
+          "paragraphs",
+          "facts",
+          "link",
+          "image"
+        ],
+        "x-kind": "group"
+      }
+    }
+  },
+  "globals": {
+    "centre": {
+      "label": "Centre details",
+      "description": "The centre’s name and home, shown in the header, the hero, the footer and page titles.",
+      "file": "content/globals/centre.json",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "short": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "x-kind": "text",
+            "title": "Short name",
+            "description": "e.g. CHIPS"
+          },
+          "fullName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "x-kind": "longText",
+            "title": "Full name"
+          },
+          "acronymWords": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "x-kind": "text"
+            },
+            "x-kind": "list",
+            "title": "Full name, word by word",
+            "description": "Keep in step with the full name."
+          },
+          "university": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "x-kind": "text",
+            "title": "University"
+          },
+          "campus": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "x-kind": "text",
+            "title": "Campus line",
+            "description": "e.g. Electronic City Campus, Bengaluru"
+          }
+        },
+        "required": [
+          "short",
+          "fullName",
+          "acronymWords",
+          "university",
+          "campus"
+        ],
+        "x-kind": "group"
+      }
+    },
+    "contact": {
+      "label": "Contact details",
+      "description": "Shown in the footer and on the contact page.",
+      "file": "content/globals/contact.json",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+            "x-kind": "email",
+            "title": "Email"
+          },
+          "address": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240,
+            "x-kind": "longText",
+            "title": "Address"
+          }
+        },
+        "required": [
+          "email",
+          "address"
+        ],
+        "x-kind": "group"
+      }
+    },
+    "menu": {
+      "label": "Menu",
+      "description": "The links in the site’s menu, in order. A link to a page that isn’t built yet shows a coming-soon page.",
+      "file": "content/globals/menu.json",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 30,
+              "x-kind": "text",
+              "title": "Text"
+            },
+            "href": {
+              "type": "string",
+              "pattern": "^(https?:\\/\\/|\\/|#|mailto:|tel:)",
+              "x-kind": "url",
+              "title": "Link"
+            }
+          },
+          "required": [
+            "label",
+            "href"
+          ],
+          "x-kind": "group"
+        },
+        "x-kind": "list",
+        "x-item-label": "label",
+        "title": "Menu items"
+      }
+    }
+  },
+  "page": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "title": "Page title",
+        "x-kind": "text"
+      },
+      "description": {
+        "title": "Search description",
+        "x-kind": "longText",
+        "type": "string",
+        "minLength": 1
+      },
+      "blocks": {
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                },
+                "type": {
+                  "type": "string",
+                  "const": "home-hero"
+                },
+                "props": {
+                  "type": "object",
+                  "properties": {
+                    "statement": {
+                      "type": "string",
+                      "minLength": 1,
+                      "x-kind": "richText",
+                      "format": "markdown-inline",
+                      "title": "Statement",
+                      "description": "The big heading. Wrap the key words in **bold** to colour them."
+                    },
+                    "intro": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 260,
+                      "x-kind": "longText",
+                      "title": "Intro"
+                    },
+                    "primary": {
+                      "type": "object",
+                      "properties": {
+                        "label": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40,
+                          "x-kind": "text",
+                          "title": "Text"
+                        },
+                        "href": {
+                          "type": "string",
+                          "pattern": "^(https?:\\/\\/|\\/|#|mailto:|tel:)",
+                          "x-kind": "url",
+                          "title": "Link",
+                          "description": "A page like /submission, a section like /#dates-title, or a full web address"
+                        }
+                      },
+                      "required": [
+                        "label",
+                        "href"
+                      ],
+                      "x-kind": "group",
+                      "title": "Main button"
+                    },
+                    "secondary": {
+                      "type": "object",
+                      "properties": {
+                        "label": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40,
+                          "x-kind": "text",
+                          "title": "Text"
+                        },
+                        "href": {
+                          "type": "string",
+                          "pattern": "^(https?:\\/\\/|\\/|#|mailto:|tel:)",
+                          "x-kind": "url",
+                          "title": "Link",
+                          "description": "A page like /submission, a section like /#dates-title, or a full web address"
+                        }
+                      },
+                      "required": [
+                        "label",
+                        "href"
+                      ],
+                      "x-kind": "group",
+                      "title": "Second button"
+                    },
+                    "showcase": {
+                      "type": "object",
+                      "properties": {
+                        "title": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 50,
+                          "x-kind": "text",
+                          "title": "Heading on the chip"
+                        },
+                        "tag": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 60,
+                          "x-kind": "text",
+                          "title": "Description under the heading"
+                        },
+                        "appLabel": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 20,
+                          "x-kind": "text",
+                          "title": "Label beside the task graph"
+                        },
+                        "mapLabel": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 36,
+                          "x-kind": "text",
+                          "title": "Label where the work splits"
+                        },
+                        "platforms": {
+                          "minItems": 3,
+                          "maxItems": 3,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "enum": [
+                                  "CPU",
+                                  "GPU",
+                                  "FPGA"
+                                ],
+                                "x-kind": "select",
+                                "title": "Platform"
+                              },
+                              "bestAt": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 36,
+                                "x-kind": "text",
+                                "title": "Best at",
+                                "description": "Shown in place of the description while someone points at this block"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "bestAt"
+                            ],
+                            "x-kind": "group"
+                          },
+                          "x-kind": "list",
+                          "x-item-label": "name",
+                          "title": "Platforms"
+                        }
+                      },
+                      "required": [
+                        "title",
+                        "tag",
+                        "appLabel",
+                        "mapLabel",
+                        "platforms"
+                      ],
+                      "x-kind": "group",
+                      "title": "Chip illustration"
+                    },
+                    "paths": {
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 30,
+                            "x-kind": "text",
+                            "title": "Title"
+                          },
+                          "text": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 110,
+                            "x-kind": "text",
+                            "title": "Text"
+                          },
+                          "href": {
+                            "type": "string",
+                            "pattern": "^(https?:\\/\\/|\\/|#|mailto:|tel:)",
+                            "x-kind": "url",
+                            "title": "Link"
+                          }
+                        },
+                        "required": [
+                          "title",
+                          "text",
+                          "href"
+                        ],
+                        "x-kind": "group"
+                      },
+                      "x-kind": "list",
+                      "x-item-label": "title",
+                      "title": "Paths"
+                    }
+                  },
+                  "required": [
+                    "statement",
+                    "intro",
+                    "primary",
+                    "secondary",
+                    "showcase",
+                    "paths"
+                  ],
+                  "x-kind": "group"
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "props"
+              ],
+              "title": "Home hero",
+              "description": "The opening of the home page: the centre’s name, the big statement, two buttons, the CPU/GPU/FPGA chip illustration, and three paths for students, industry and funders. The name comes from Centre details."
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                },
+                "type": {
+                  "type": "string",
+                  "const": "campus"
+                },
+                "props": {
+                  "type": "object",
+                  "properties": {
+                    "eyebrow": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 40,
+                      "x-kind": "text",
+                      "title": "Label",
+                      "description": "Small line above the heading"
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 70,
+                      "x-kind": "text",
+                      "title": "Heading"
+                    },
+                    "paragraphs": {
+                      "minItems": 1,
+                      "maxItems": 3,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 360,
+                        "x-kind": "longText"
+                      },
+                      "x-kind": "list",
+                      "title": "Paragraphs"
+                    },
+                    "facts": {
+                      "maxItems": 4,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 12,
+                            "x-kind": "text",
+                            "title": "Figure",
+                            "description": "e.g. 2005, or 50 acres"
+                          },
+                          "label": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 30,
+                            "x-kind": "text",
+                            "title": "What it is"
+                          }
+                        },
+                        "required": [
+                          "value",
+                          "label"
+                        ],
+                        "x-kind": "group"
+                      },
+                      "x-kind": "list",
+                      "x-item-label": "label",
+                      "title": "Key facts"
+                    },
+                    "link": {
+                      "type": "object",
+                      "properties": {
+                        "label": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40,
+                          "x-kind": "text",
+                          "title": "Text"
+                        },
+                        "href": {
+                          "type": "string",
+                          "pattern": "^(https?:\\/\\/|\\/|#|mailto:|tel:)",
+                          "x-kind": "url",
+                          "title": "Link",
+                          "description": "A page like /submission, a section like /#dates-title, or a full web address"
+                        }
+                      },
+                      "required": [
+                        "label",
+                        "href"
+                      ],
+                      "x-kind": "group",
+                      "title": "Link"
+                    },
+                    "image": {
+                      "type": "object",
+                      "properties": {
+                        "src": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "alt": {
+                          "type": "string"
+                        },
+                        "width": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "height": {
+                          "type": "integer",
+                          "exclusiveMinimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "src",
+                        "alt"
+                      ],
+                      "x-kind": "image",
+                      "x-max-width": 1800,
+                      "title": "Illustration",
+                      "description": "Wide, with empty space on the left for the text"
+                    }
+                  },
+                  "required": [
+                    "eyebrow",
+                    "title",
+                    "paragraphs",
+                    "facts",
+                    "link",
+                    "image"
+                  ],
+                  "x-kind": "group"
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "props"
+              ],
+              "title": "Campus",
+              "description": "The campus the centre sits in: a short write-up and key facts on the left, the campus illustration on the right."
+            }
+          ]
+        },
+        "title": "Blocks",
+        "x-kind": "blocks"
+      }
+    },
+    "required": [
+      "title",
+      "blocks"
+    ]
+  }
+}

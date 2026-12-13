@@ -1,0 +1,95 @@
+{
+  "title": "Home",
+  "description": "CHIPS, the Centre for Heterogeneous and Intelligent Processing Systems at PES University, Bengaluru: research on CPUs, GPUs and FPGAs working together, and the tools that map applications onto them.",
+  "blocks": [
+    {
+      "id": "hero",
+      "type": "home-hero",
+      "props": {
+        "statement": "The right workload on the **right silicon.**",
+        "intro": "We study how CPUs, GPUs and FPGAs can share the work of modern applications, and build the tools that decide which part runs where.",
+        "primary": {
+          "label": "Explore our research",
+          "href": "/research"
+        },
+        "secondary": {
+          "label": "Meet the team",
+          "href": "/about"
+        },
+        "showcase": {
+          "title": "Heterogeneous computing",
+          "tag": "One application, three kinds of silicon",
+          "appLabel": "Application",
+          "mapLabel": "Each task sent to the best fit",
+          "platforms": [
+            {
+              "name": "CPU",
+              "bestAt": "branchy, serial logic"
+            },
+            {
+              "name": "GPU",
+              "bestAt": "wide, parallel maths"
+            },
+            {
+              "name": "FPGA",
+              "bestAt": "custom pipelines, rewired per task"
+            }
+          ]
+        },
+        "paths": [
+          {
+            "title": "Study with us",
+            "text": "Courses, a summer school and hands-on projects on FPGAs, GPUs and RISC-V.",
+            "href": "/courses"
+          },
+          {
+            "title": "Partner with us",
+            "text": "Work with the team behind projects with Intel, Texas Instruments and InCore.",
+            "href": "/contact"
+          },
+          {
+            "title": "Back the research",
+            "text": "Supported by a MeitY Chips to Startup grant, with a proposal accepted by SRC.",
+            "href": "/research"
+          }
+        ]
+      }
+    },
+    {
+      "id": "campus",
+      "type": "campus",
+      "props": {
+        "eyebrow": "Our home",
+        "title": "PES University, Electronic City Campus",
+        "paragraphs": [
+          "Founded in 2005 as the PES School of Engineering, the EC Campus became one of the founding campuses of PES University in 2018. Today it is among the university’s largest: 50 acres on Hosur Road, a kilometre before Electronic City.",
+          "Sitting inside one of Bengaluru’s biggest technology corridors means industry experts who teach here, internships close by, and a campus that stays close to how the industry works, with the full residential, sporting and cultural life of a university."
+        ],
+        "facts": [
+          {
+            "value": "2005",
+            "label": "Founded"
+          },
+          {
+            "value": "2018",
+            "label": "Part of PES University"
+          },
+          {
+            "value": "50 acres",
+            "label": "On Hosur Road"
+          }
+        ],
+        "link": {
+          "label": "Visit pes.edu",
+          "href": "https://pes.edu"
+        },
+        "image": {
+          "src": "/img/ec-campus.webp",
+          "alt": "Line illustration of the PES University Electronic City Campus building",
+          "width": 1672,
+          "height": 941
+        }
+      }
+    }
+  ]
+}
