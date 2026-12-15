@@ -56,7 +56,7 @@ export default function Campus({ id, props }: BlockProps<typeof block>) {
         scrollTrigger: { trigger: el, start: 'top top', end: '+=200%', pin: true, scrub: .8, invalidateOnRefresh: true },
       })
         .to(copy, { autoAlpha: 0, x: -40, duration: .1, ease: 'power1.in' }, 0)
-        .to(el, { backgroundColor: '#FAF9F6', borderColor: 'rgba(47,36,130,0)', duration: .35 }, 0)
+        .to(el, { backgroundColor: '#FAF9F6', borderColor: 'rgba(0,45,116,0)', duration: .35 }, 0)
         .to(art, { '--fade': '0%', duration: .08 }, 0)
         .set(art, { maskImage: 'none', webkitMaskImage: 'none' }, .09)
         .to(building, { rotationY: -38, rotationX: 6, duration: .22, ease: 'sine.inOut' }, .05)
@@ -81,7 +81,7 @@ export default function Campus({ id, props }: BlockProps<typeof block>) {
         scrollTrigger: { trigger: el, start: 'top top', end: '+=160%', pin: true, scrub: .8, invalidateOnRefresh: true, onRefresh: place },
       })
         .to(Array.from(copy.children), { autoAlpha: 0, y: -16, duration: .2, stagger: .025, ease: 'power1.in' }, 0)
-        .to(el, { backgroundColor: '#FAF9F6', borderColor: 'rgba(47,36,130,0)', duration: .35 }, 0)
+        .to(el, { backgroundColor: '#FAF9F6', borderColor: 'rgba(0,45,116,0)', duration: .35 }, 0)
         .to(glow, lightsOn, .4)
         .to(lines, { autoAlpha: 1, y: 0, duration: .1, stagger: .025, ease: 'power2.out' }, .52)
         .to(art, { autoAlpha: 0, duration: .14, ease: 'power1.in' }, .86);

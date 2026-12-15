@@ -83,8 +83,8 @@ export default function IntroSplash() {
       <div className="intro-stage">
         <div className="intro-mark">
           <svg className="intro-traces" viewBox="0 0 1600 900" aria-hidden="true">
-            {INTRO_TRACES.map((t, i) => <path key={i} className={`it-line${i % 5 === 2 ? ' it-warm' : i % 5 === 4 ? ' it-red' : ''}`} d={t.d} />)}
-            {INTRO_TRACES.map((t, i) => <circle key={i} className={`it-via${i % 5 === 2 ? ' it-warm' : i % 5 === 4 ? ' it-red' : ''}`} cx={t.x} cy={t.y} r={4} />)}
+            {INTRO_TRACES.map((t, i) => <path key={i} className={`it-line${i % 5 === 2 ? ' it-warm' : i % 5 === 4 ? ' it-sky' : ''}`} d={t.d} />)}
+            {INTRO_TRACES.map((t, i) => <circle key={i} className={`it-via${i % 5 === 2 ? ' it-warm' : i % 5 === 4 ? ' it-sky' : ''}`} cx={t.x} cy={t.y} r={4} />)}
           </svg>
           <img className="intro-emblem" src={logo.src} alt="" width={logo.w} height={logo.h} />
         </div>
