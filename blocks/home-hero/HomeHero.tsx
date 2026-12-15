@@ -154,7 +154,7 @@ export default function HomeHero({ id, props, globals }: BlockProps<typeof block
       // and each tile's fabric lights up as the work lands: a CPU core, a wave across the GPU's
       // lanes, a pipeline of FPGA logic blocks.
       const loops: gsap.core.Tween[] = [];
-      const COLOUR: Record<Platform, string> = { CPU: '#002D74', GPU: '#FF8300', FPGA: '#4A72B8' };
+      const COLOUR: Record<Platform, string> = { CPU: '#002D74', GPU: '#FF8300', FPGA: '#002D74' };
       const flash = (targets: Element[] | Element, colour: string, stagger: gsap.StaggerVars | number = 0) =>
         gsap.to(targets, { fill: colour, duration: .18, ease: 'power1.out', yoyo: true, repeat: 1, repeatDelay: .25, stagger });
       tl.add(() => {

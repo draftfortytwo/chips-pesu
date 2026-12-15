@@ -39,7 +39,7 @@ function DomainIcon({ kind }: { kind: Icon }) {
   );
 }
 
-/** The research areas: a heading pair, then a grid of cards in the logo's three colours. */
+/** The research areas: a heading pair, then a grid of cards in the PES navy and orange, alternately. */
 export default function ResearchDomains({ id, props }: BlockProps<typeof block>) {
   const root = useRef<HTMLElement>(null);
 
@@ -70,7 +70,7 @@ export default function ResearchDomains({ id, props }: BlockProps<typeof block>)
         </div>
         <ul className="rd-grid">
           {props.domains.map((d, i) => (
-            <li key={d.title} className={`rd-card rd-card--${['navy', 'orange', 'sky'][i % 3]}`}>
+            <li key={d.title} className={`rd-card rd-card--${['navy', 'orange'][i % 2]}`}>
               <DomainIcon kind={d.icon as Icon} />
               <h3 className="rd-title">{d.title}</h3>
               <p className="rd-text">{d.text}</p>
