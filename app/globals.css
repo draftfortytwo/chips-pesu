@@ -226,8 +226,9 @@ html[data-intro=on] .intro{position:fixed;inset:0;z-index:200;display:flex;align
 .campus-address{display:flex;flex-direction:column;gap:4px;max-width:380px;font-style:normal;font-size:19px;line-height:1.45;color:var(--ink-soft)}
 .campus-address span{visibility:hidden;opacity:0;transform:translateY(16px)}
 .campus-address span:first-child{margin-bottom:10px;font:600 clamp(26px,2.4vw,34px)/1.15 var(--sans);letter-spacing:-.02em;color:var(--orange)}
-@media (max-width:960px){
-  .campus-address-layer{align-items:flex-end;padding-bottom:9vh}
+@media (max-width:959px){
+  /* phones: the address takes the write-up's place, just under the photo */
+  .campus-address-layer{top:var(--addr-top,auto);bottom:auto;height:auto;align-items:flex-start}
   .campus-address{font-size:16px}
 }
 @media (prefers-reduced-motion:no-preference){.campus-inner{min-height:100svh}}

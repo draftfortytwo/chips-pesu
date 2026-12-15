@@ -7,7 +7,7 @@ import { gsap, useGSAP, MOTION_OK } from '@/lib/gsap';
 
 /** Points in the illustration, as fractions of its width and height. */
 const WINDOW = { x: .343, y: .296 };     // the top floor's leftmost window: the building scales around it
-const BUILDING = { x: .66, y: .52 };     // roughly the middle of the building
+const BUILDING = { x: .66, y: .52 };     // roughly the middle of the building (desktop: centred on the hold point)
 
 /** The campus: write-up and facts on the left, the illustration filling the right and fading into the band. */
 export default function Campus({ id, props }: BlockProps<typeof block>) {
@@ -15,58 +15,78 @@ export default function Campus({ id, props }: BlockProps<typeof block>) {
 
   useGSAP(() => {
     const el = root.current!;
-    gsap.matchMedia().add(MOTION_OK, () => {
-      const art = el.querySelector<HTMLElement>('.campus-art')!;
-      const building = art.querySelector<HTMLElement>('.campus-building')!;
+    const mm = gsap.matchMedia();
+    const art = el.querySelector<HTMLElement>('.campus-art')!;
+    const building = art.querySelector<HTMLElement>('.campus-building')!;
+    const copy = el.querySelector<HTMLElement>('.campus-copy')!;
+    const glow = el.querySelector('.campus-glow')!;
+    const lines = Array.from(el.querySelectorAll('.campus-address > *'));
+    const lightsOn = { keyframes: [{ opacity: .6, duration: .02 }, { opacity: .2, duration: .02 }, { opacity: 1, duration: .08 }] };
+
+    // arriving: the words and the building rise in
+    mm.add(MOTION_OK, () => {
       const st = { trigger: el, start: 'top 75%', once: true };
-      gsap.from(el.querySelectorAll('.campus-copy > *'), { y: 24, autoAlpha: 0, duration: .9, ease: 'power3.out', stagger: .1, clearProps: 'transform,opacity,visibility', scrollTrigger: st });
+      gsap.from(copy.children, { y: 24, autoAlpha: 0, duration: .9, ease: 'power3.out', stagger: .1, clearProps: 'transform,opacity,visibility', scrollTrigger: st });
       gsap.from(art, { y: 40, autoAlpha: 0, duration: 1.4, ease: 'power3.out', scrollTrigger: st });
+    });
 
-      /*
-       * Leaving the section, it holds in place and plays a scene as you scroll:
-       *   1. the words step aside and the warm band fades to the page colour
-       *   2. the building swings round in perspective and back, growing to fill most of the frame
-       *   3. it pauses: a few windows on the top floor light up and the centre's address rises in beside it
-       *   4. the building fades away, and the address scrolls up with the page as the next section arrives
-       */
+    /*
+     * Desktop: leaving the section, it holds in place and plays a scene as you scroll:
+     *   1. the words step aside and the warm band fades to the page colour
+     *   2. the building swings round in perspective and back, growing to fill most of the frame
+     *   3. it pauses: a few windows on the top floor light up and the centre's address rises in beside it
+     *   4. the building fades away, and the address scrolls up with the page as the next section arrives
+     */
+    mm.add(`${MOTION_OK} and (min-width: 960px)`, () => {
       gsap.set(building, { transformOrigin: `${WINDOW.x * 100}% ${WINDOW.y * 100}%`, transformPerspective: 1400 });
-      const phone = () => window.innerWidth < 960;
-      const holdScale = () => (phone() ? 1.15 : 1.6);
-      // How far the building must drift so that `point` lands on `target` once scaled by `scale`
-      // around the window. Measured from the layout, so it ignores any drift or scale already applied.
-      const drift = (axis: 'x' | 'y', point: { x: number; y: number }, target: () => { x: number; y: number }, scale: () => number) => () => {
+      const holdScale = 1.6;
+      // how far the building must drift so its middle lands at the hold point once scaled around the window;
+      // measured from the layout, so it ignores any drift or scale already applied
+      const drift = (axis: 'x' | 'y') => () => {
         const box = el.getBoundingClientRect(), a = art.getBoundingClientRect();
-        const gx = gsap.getProperty(art, 'x') as number, gy = gsap.getProperty(art, 'y') as number;
-        const ix = a.left - box.left - gx + building.offsetLeft, iy = a.top - box.top - gy + building.offsetTop;
-        const w = building.offsetWidth, h = building.offsetHeight;
-        const o = axis === 'x' ? ix + w * WINDOW.x : iy + h * WINDOW.y;
-        const p = axis === 'x' ? ix + w * point.x : iy + h * point.y;
-        return target()[axis] - (o + scale() * (p - o));
+        const g = gsap.getProperty(art, axis) as number;
+        const start = axis === 'x' ? a.left - box.left - g + building.offsetLeft : a.top - box.top - g + building.offsetTop;
+        const size = axis === 'x' ? building.offsetWidth : building.offsetHeight;
+        const o = start + size * WINDOW[axis], p = start + size * BUILDING[axis];
+        const target = axis === 'x' ? el.clientWidth * .68 : window.innerHeight * .5;
+        return target - (o + holdScale * (p - o));
       };
-      const holdAt = () => phone()
-        ? { x: el.clientWidth * .5, y: window.innerHeight * .32 }
-        : { x: el.clientWidth * .68, y: window.innerHeight * .5 };
-
-      const lines = Array.from(el.querySelectorAll('.campus-address > *'));
       gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: { trigger: el, start: 'top top', end: '+=200%', pin: true, scrub: .8, invalidateOnRefresh: true },
       })
-        // 1
-        .to(el.querySelector('.campus-copy'), { autoAlpha: 0, x: -40, duration: .1, ease: 'power1.in' }, 0)
+        .to(copy, { autoAlpha: 0, x: -40, duration: .1, ease: 'power1.in' }, 0)
         .to(el, { backgroundColor: '#FAF9F6', borderColor: 'rgba(47,36,130,0)', duration: .35 }, 0)
         .to(art, { '--fade': '0%', duration: .08 }, 0)
         .set(art, { maskImage: 'none', webkitMaskImage: 'none' }, .09)
-        // 2
         .to(building, { rotationY: -38, rotationX: 6, duration: .22, ease: 'sine.inOut' }, .05)
         .to(building, { rotationY: 0, rotationX: 0, duration: .22, ease: 'sine.inOut' }, .27)
         .to(building, { scale: holdScale, duration: .4, ease: 'power2.inOut' }, .1)
-        .to(art, { x: drift('x', BUILDING, holdAt, holdScale), y: drift('y', BUILDING, holdAt, holdScale), duration: .4, ease: 'power2.inOut' }, .1)
-        // 3: the lights come on with a flicker, then the address rises in
-        .to(el.querySelector('.campus-glow'), { keyframes: [{ opacity: .6, duration: .02 }, { opacity: .2, duration: .02 }, { opacity: 1, duration: .08 }] }, .52)
+        .to(art, { x: drift('x'), y: drift('y'), duration: .4, ease: 'power2.inOut' }, .1)
+        .to(glow, lightsOn, .52)
         .to(lines, { autoAlpha: 1, y: 0, duration: .08, stagger: .02, ease: 'power2.out' }, .6)
-        // 4: the building fades away; once the scene lets go, the address scrolls up with the page
         .to(art, { autoAlpha: 0, duration: .14, ease: 'power1.in' }, .86);
+    });
+
+    /*
+     * Phones: no zoom. The photo freezes at the top of the screen, the write-up fades away,
+     * the windows light up, and the address takes the write-up's place; then the photo fades
+     * and the address scrolls on with the page.
+     */
+    mm.add(`${MOTION_OK} and (max-width: 959px)`, () => {
+      // the address sits exactly where "Our home" begins
+      const place = () => el.style.setProperty('--addr-top', `${copy.getBoundingClientRect().top - el.getBoundingClientRect().top}px`);
+      gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: el, start: 'top top', end: '+=160%', pin: true, scrub: .8, invalidateOnRefresh: true, onRefresh: place },
+      })
+        .to(Array.from(copy.children), { autoAlpha: 0, y: -16, duration: .2, stagger: .025, ease: 'power1.in' }, 0)
+        .to(el, { backgroundColor: '#FAF9F6', borderColor: 'rgba(47,36,130,0)', duration: .35 }, 0)
+        .to(glow, lightsOn, .4)
+        .to(lines, { autoAlpha: 1, y: 0, duration: .1, stagger: .025, ease: 'power2.out' }, .52)
+        .to(art, { autoAlpha: 0, duration: .14, ease: 'power1.in' }, .86);
+      place();
+      return () => el.style.removeProperty('--addr-top');
     });
   }, { scope: root });
 
