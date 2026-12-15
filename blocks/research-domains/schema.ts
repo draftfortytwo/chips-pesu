@@ -6,7 +6,7 @@ export default defineBlock({
   description: 'The centre’s research areas as a grid of cards: an icon, a title, one short line and a few project names each.',
   props: f.group({
     heading: f.text({ label: 'Heading', max: 40 }),
-    subheading: f.text({ label: 'Line under the heading', max: 90 }),
+    subheading: f.text({ label: 'Line under the heading', max: 140 }),
     domains: f.list(f.group({
       icon: f.select(['fabric', 'riscv', 'power', 'memory', 'automation', 'signal'], { label: 'Icon' }),
       title: f.text({ label: 'Title', max: 40 }),

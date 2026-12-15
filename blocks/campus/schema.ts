@@ -14,6 +14,7 @@ export default defineBlock({
       label: f.text({ label: 'What it is', max: 30 }),
     }), { label: 'Key facts', itemLabel: 'label', max: 4 }),
     link: button('Link'),
+    address: f.list(f.text({ max: 80 }), { label: 'Address, line by line', help: 'Rises in beside the lit-up building as visitors scroll past. The first line is the heading.', min: 1, max: 6 }),
     image: f.image({ label: 'Illustration', help: 'Wide, with empty space on the left for the text', maxWidth: 1800 }),
   }),
 });

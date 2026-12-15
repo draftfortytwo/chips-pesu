@@ -13,13 +13,11 @@ export default defineBlock({
     primary: button('Main button'),
     secondary: button('Second button'),
     showcase: f.group({
-      title: f.text({ label: 'Heading on the chip', max: 50 }),
-      tag: f.text({ label: 'Description under the heading', max: 60 }),
       appLabel: f.text({ label: 'Label beside the task graph', max: 20 }),
       mapLabel: f.text({ label: 'Label where the work splits', max: 36 }),
       platforms: f.list(f.group({
         name: f.select(['CPU', 'GPU', 'FPGA'], { label: 'Platform' }),
-        bestAt: f.text({ label: 'Best at', help: 'Shown in place of the description while someone points at this block', max: 36 }),
+        bestAt: f.text({ label: 'Best at', help: 'Shown under the chip while someone points at this block', max: 50 }),
       }), { label: 'Platforms', itemLabel: 'name', min: 3, max: 3 }),
     }, { label: 'Chip illustration' }),
     paths: f.list(f.group({

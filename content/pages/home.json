@@ -7,49 +7,47 @@
       "type": "home-hero",
       "props": {
         "statement": "The right workload on the **right silicon.**",
-        "intro": "We study how CPUs, GPUs and FPGAs can share the work of modern applications, and build the tools that decide which part runs where.",
+        "intro": "Some jobs run best on a CPU, some on a GPU, and some on hardware you can rewire. We’re a group of faculty and students at PES University working out which is which, and building the tools that make that choice for you.",
         "primary": {
-          "label": "Explore our research",
+          "label": "See what we’re working on",
           "href": "/research"
         },
         "secondary": {
-          "label": "Meet the team",
+          "label": "Meet the people",
           "href": "/about"
         },
         "showcase": {
-          "title": "Heterogeneous computing",
-          "tag": "One application, three kinds of silicon",
-          "appLabel": "Application",
-          "mapLabel": "Each task sent to the best fit",
+          "appLabel": "Your app",
+          "mapLabel": "Each piece finds its home",
           "platforms": [
             {
               "name": "CPU",
-              "bestAt": "branchy, serial logic"
+              "bestAt": "great at decisions, one step at a time"
             },
             {
               "name": "GPU",
-              "bestAt": "wide, parallel maths"
+              "bestAt": "great at thousands of sums at once"
             },
             {
               "name": "FPGA",
-              "bestAt": "custom pipelines, rewired per task"
+              "bestAt": "rewires itself for the job"
             }
           ]
         },
         "paths": [
           {
-            "title": "Study with us",
-            "text": "Courses, a summer school and hands-on projects on FPGAs, GPUs and RISC-V.",
+            "title": "Come learn with us",
+            "text": "Start with a course or our summer school, and you could be building on FPGAs and RISC-V before you graduate.",
             "href": "/courses"
           },
           {
-            "title": "Partner with us",
-            "text": "Work with the team behind projects with Intel, Texas Instruments and InCore.",
+            "title": "Build with us",
+            "text": "We’ve worked alongside Intel, Texas Instruments and InCore. Bring us a hard problem.",
             "href": "/contact"
           },
           {
-            "title": "Back the research",
-            "text": "Supported by a MeitY Chips to Startup grant, with a proposal accepted by SRC.",
+            "title": "Help us go further",
+            "text": "MeitY’s Chips to Startup programme backs our work, and SRC has accepted one of our proposals.",
             "href": "/research"
           }
         ]
@@ -62,8 +60,8 @@
         "eyebrow": "Our home",
         "title": "PES University, Electronic City Campus",
         "paragraphs": [
-          "Founded in 2005 as the PES School of Engineering, the EC Campus became one of the founding campuses of PES University in 2018. Today it is among the university’s largest: 50 acres on Hosur Road, a kilometre before Electronic City.",
-          "Sitting inside one of Bengaluru’s biggest technology corridors means industry experts who teach here, internships close by, and a campus that stays close to how the industry works, with the full residential, sporting and cultural life of a university."
+          "You’ll find us on the sixth floor of PES University’s Electronic City Campus: 50 acres on Hosur Road, a kilometre before Electronic City. The campus began in 2005 as the PES School of Engineering and became part of PES University in 2018.",
+          "Being this close to Bengaluru’s tech corridor shapes how we work. Engineers from industry come in to teach, internships are a short ride away, and our students see how chips are really built, with all the life of a university campus around them."
         ],
         "facts": [
           {
@@ -83,6 +81,13 @@
           "label": "Visit pes.edu",
           "href": "https://pes.edu"
         },
+        "address": [
+          "Centre for Heterogeneous and Intelligent Processing Systems",
+          "PESU Research, 6th Floor",
+          "PES University Electronic City Campus",
+          "Hosur Road, Electronic City",
+          "Bangalore 560100"
+        ],
         "image": {
           "src": "/img/ec-campus.webp",
           "alt": "Line illustration of the PES University Electronic City Campus building",
@@ -95,13 +100,13 @@
       "id": "research",
       "type": "research-domains",
       "props": {
-        "heading": "Research",
-        "subheading": "Six areas, one question: which silicon should do which work?",
+        "heading": "What we’re working on",
+        "subheading": "It all comes back to one question: which silicon should do which work? Here’s where we’re digging in.",
         "domains": [
           {
             "icon": "fabric",
-            "title": "FPGA acceleration",
-            "text": "Turning FPGAs into fast, flexible accelerators for workloads like neural networks.",
+            "title": "Making FPGAs fast",
+            "text": "FPGAs can become almost any circuit. We turn them into accelerators for things like neural networks.",
             "projects": [
               "Domain-specific many-core",
               "TileNET"
@@ -109,8 +114,8 @@
           },
           {
             "icon": "riscv",
-            "title": "RISC-V processors",
-            "text": "Profiling, extending and hardening open RISC-V cores.",
+            "title": "Opening up RISC-V",
+            "text": "RISC-V is a chip design anyone can build on. We study it, extend it and get it ready for real silicon.",
             "projects": [
               "PSIMD extension",
               "Physical hardening"
@@ -118,24 +123,24 @@
           },
           {
             "icon": "power",
-            "title": "Ultra-low-power circuits",
-            "text": "Running digital logic below threshold voltage to save energy.",
+            "title": "Chips that sip power",
+            "text": "What if a chip ran at a fraction of the usual voltage? We design circuits that do just that.",
             "projects": [
               "Sub-threshold standard cells"
             ]
           },
           {
             "icon": "memory",
-            "title": "In-memory computing",
-            "text": "Computing inside memory instead of shuttling data to the CPU.",
+            "title": "Computing where data lives",
+            "text": "Moving data around wastes time and energy, so we try doing the maths right inside memory.",
             "projects": [
               "Hybrid Memory Cube"
             ]
           },
           {
             "icon": "automation",
-            "title": "Design automation",
-            "text": "Tools that map applications to the right architecture automatically.",
+            "title": "Letting tools decide",
+            "text": "We build tools that look at an app and work out the best hardware for each part of it.",
             "projects": [
               "RISC-V Application Profiler",
               "Instruction profiler"
@@ -143,8 +148,8 @@
           },
           {
             "icon": "signal",
-            "title": "High-throughput decoding",
-            "text": "Error-correcting decoders fast enough for modern communications.",
+            "title": "Keeping up with the data",
+            "text": "Every message on a network gets checked for errors. We make that checking fast enough to keep up.",
             "projects": [
               "Non-binary LDPC decoders"
             ]

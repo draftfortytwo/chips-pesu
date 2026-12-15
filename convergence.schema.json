@@ -93,20 +93,6 @@
           "showcase": {
             "type": "object",
             "properties": {
-              "title": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 50,
-                "x-kind": "text",
-                "title": "Heading on the chip"
-              },
-              "tag": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 60,
-                "x-kind": "text",
-                "title": "Description under the heading"
-              },
               "appLabel": {
                 "type": "string",
                 "minLength": 1,
@@ -141,10 +127,10 @@
                     "bestAt": {
                       "type": "string",
                       "minLength": 1,
-                      "maxLength": 36,
+                      "maxLength": 50,
                       "x-kind": "text",
                       "title": "Best at",
-                      "description": "Shown in place of the description while someone points at this block"
+                      "description": "Shown under the chip while someone points at this block"
                     }
                   },
                   "required": [
@@ -159,8 +145,6 @@
               }
             },
             "required": [
-              "title",
-              "tag",
               "appLabel",
               "mapLabel",
               "platforms"
@@ -313,6 +297,20 @@
             "x-kind": "group",
             "title": "Link"
           },
+          "address": {
+            "minItems": 1,
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "x-kind": "text"
+            },
+            "x-kind": "list",
+            "title": "Address, line by line",
+            "description": "Rises in beside the lit-up building as visitors scroll past. The first line is the heading."
+          },
           "image": {
             "type": "object",
             "properties": {
@@ -350,6 +348,7 @@
           "paragraphs",
           "facts",
           "link",
+          "address",
           "image"
         ],
         "x-kind": "group"
@@ -374,7 +373,7 @@
           "subheading": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 90,
+            "maxLength": 140,
             "x-kind": "text",
             "title": "Line under the heading"
           },
@@ -678,20 +677,6 @@
                     "showcase": {
                       "type": "object",
                       "properties": {
-                        "title": {
-                          "type": "string",
-                          "minLength": 1,
-                          "maxLength": 50,
-                          "x-kind": "text",
-                          "title": "Heading on the chip"
-                        },
-                        "tag": {
-                          "type": "string",
-                          "minLength": 1,
-                          "maxLength": 60,
-                          "x-kind": "text",
-                          "title": "Description under the heading"
-                        },
                         "appLabel": {
                           "type": "string",
                           "minLength": 1,
@@ -726,10 +711,10 @@
                               "bestAt": {
                                 "type": "string",
                                 "minLength": 1,
-                                "maxLength": 36,
+                                "maxLength": 50,
                                 "x-kind": "text",
                                 "title": "Best at",
-                                "description": "Shown in place of the description while someone points at this block"
+                                "description": "Shown under the chip while someone points at this block"
                               }
                             },
                             "required": [
@@ -744,8 +729,6 @@
                         }
                       },
                       "required": [
-                        "title",
-                        "tag",
                         "appLabel",
                         "mapLabel",
                         "platforms"
@@ -911,6 +894,20 @@
                       "x-kind": "group",
                       "title": "Link"
                     },
+                    "address": {
+                      "minItems": 1,
+                      "maxItems": 6,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80,
+                        "x-kind": "text"
+                      },
+                      "x-kind": "list",
+                      "title": "Address, line by line",
+                      "description": "Rises in beside the lit-up building as visitors scroll past. The first line is the heading."
+                    },
                     "image": {
                       "type": "object",
                       "properties": {
@@ -948,6 +945,7 @@
                     "paragraphs",
                     "facts",
                     "link",
+                    "address",
                     "image"
                   ],
                   "x-kind": "group"
@@ -985,7 +983,7 @@
                     "subheading": {
                       "type": "string",
                       "minLength": 1,
-                      "maxLength": 90,
+                      "maxLength": 140,
                       "x-kind": "text",
                       "title": "Line under the heading"
                     },

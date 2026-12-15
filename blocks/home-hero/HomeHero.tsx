@@ -137,7 +137,6 @@ export default function HomeHero({ id, props, globals }: BlockProps<typeof block
 
       // the chip draws itself: die outline and pins, the workload graph, the routes, the tiles and their fabric, the numbers
       tl.set(visual, { autoAlpha: 1 }, .2)
-        .fromTo(q('.visual-head > *'), { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: .7, stagger: .08 }, .25)
         .fromTo(sq('.die'), { drawSVG: '0%' }, { drawSVG: '100%', duration: 1.6, ease: 'power2.inOut' }, .3)
         .fromTo(sq('.pin'), { autoAlpha: 0 }, { autoAlpha: 1, duration: .3, stagger: { each: .012, from: 'random' } }, .7)
         .fromTo(sq('.node'), { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: .5, ease: 'back.out(2.4)', stagger: .06 }, .45)
@@ -228,12 +227,6 @@ export default function HomeHero({ id, props, globals }: BlockProps<typeof block
         </div>
 
         <figure className="hero-visual" data-focus={focus ?? undefined}>
-          <div className="visual-head">
-            <span className="vh-title">{sc.title}</span>
-            <span className="vh-models" aria-live="polite">
-              {focusPlatform ? <><b>{focusPlatform.name}:</b> {focusPlatform.bestAt}</> : sc.tag}
-            </span>
-          </div>
           <svg viewBox="0 0 560 376" aria-hidden="true">
             {/* the workload */}
             <g className="graph">
@@ -291,6 +284,9 @@ export default function HomeHero({ id, props, globals }: BlockProps<typeof block
               );
             })}
           </svg>
+          <p className="visual-hint" aria-live="polite">
+            {focusPlatform && <><b>{focusPlatform.name}:</b> {focusPlatform.bestAt}</>}
+          </p>
           <ul className="sr-only">
             {platforms.map(p => <li key={p.name}>{p.name}: {p.bestAt}</li>)}
           </ul>
